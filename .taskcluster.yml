@@ -115,7 +115,7 @@ tasks:
                       chainOfTrust: true
                   # Note: This task is built server side without the context or tooling that
                   # exist in tree so we must hard code the hash
-                  image: mozillareleases/taskgraph:decision-v24.7.0@sha256:507a12e25bd57cad43c6c1e01f80595acd5687c157fdef2fb37c031392d320be
+                  image: mozillareleases/taskgraph:decision-v24.9.0@sha256:cd5a4866fa8a208a9d1194b70f8b44ca2249329052e68993eb0888ffc76d64e1
                   maxRunTime: 1800
 
                   command:
