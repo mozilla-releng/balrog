@@ -121,7 +121,7 @@ services:
 
 
   balrogui:
-    image: node:24@sha256:9d266751ca3d7fdbe651c878ffd5ad0a42fed49a18c283509267c97f025b7496
+    image: node:24@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623
     depends_on:
       balrogadmin:
         condition: service_healthy
@@ -218,7 +218,7 @@ services:
       - "8050:80"
 
   redis:
-    image: redis:8-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3
+    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     command: redis-server --loglevel warning
     expose:
       - "6379"
