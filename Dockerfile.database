@@ -1,4 +1,4 @@
-FROM mysql:8.4-oraclelinux9@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+FROM mysql:26.7-oraclelinux9@sha256:625f74ddf93652d9d0f8d4ea7d741b9189554a5e96d27bb770abd0902d89c6e3
 
 # Lower error logging to get rid of health check spam
 RUN ["/bin/bash", "-c", "echo '[mysqld]\nlog_error_verbosity=2' > /etc/mysql/conf.d/errors.cnf"]
