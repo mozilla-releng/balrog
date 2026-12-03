@@ -4,6 +4,14 @@
     "github>mozilla-releng/reps:renovate-preset.json5"
   ],
   "schedule": ["* * 1,15 * *"],
+  "packageRules": [
+    {
+      "description": "Docker Hub digest updates of a floating tag have no releaseTimestamp, so minimumReleaseAge would hold them forever",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["mozilla/autograph"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    }
+  ],
   "lockFileMaintenance": {
     "schedule": ["* * 1,15 * *"]
   }
