@@ -1,8 +1,12 @@
+import logging
 from os import path
 
 from flask import Response, jsonify
+from sentry_sdk import capture_exception
 
 from auslib.global_state import dbo
+
+log = logging.getLogger(__name__)
 
 
 def _heartbeat_database_fn(dbo):
@@ -16,7 +20,9 @@ def heartbeat_response(heartbeat_database_fn):
     try:
         database_entry_value = heartbeat_database_fn(dbo)
         return Response(str(database_entry_value), headers={"Cache-Control": "public, max-age=60"})
-    except Exception:
+    except Exception as e:
+        log.exception("Heartbeat database check failed")
+        capture_exception(e)
         return Response(status=502, response="Can't connect to the database.", headers={"Cache-Control": "public, max-age=60"})
 
 
