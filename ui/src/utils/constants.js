@@ -1,4 +1,4 @@
-export const BASE_URL = `${process.env.BALROG_ROOT_URL}`;
+export const BASE_URL = `${import.meta.env.BALROG_ROOT_URL}`;
 export const OBJECT_NAMES = {
   PERMISSIONS_REQUIRED_SIGNOFF: 'required_signoffs/permissions',
   PRODUCT_REQUIRED_SIGNOFF: 'required_signoffs/product',

@@ -1,11 +1,7 @@
 import lazy from '../../utils/lazy';
 
-const ListUsers = lazy(
-  () => import(/* webpackChunkName: 'Users.ListUsers' */ './ListUsers'),
-);
-const ViewUser = lazy(
-  () => import(/* webpackChunkName: 'Users.ViewUser' */ './ViewUser'),
-);
+const ListUsers = lazy(() => import('./ListUsers'));
+const ViewUser = lazy(() => import('./ViewUser'));
 
 export default () => [
   {

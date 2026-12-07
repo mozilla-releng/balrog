@@ -1,15 +1,8 @@
 import lazy from '../../utils/lazy';
 
-const ListRules = lazy(
-  () => import(/* webpackChunkName: 'Rules.ListRules' */ './ListRules'),
-);
-const ListRuleRevisions = lazy(
-  () =>
-    import(
-      /* webpackChunkName: 'Rules.ListRuleRevisions' */ './ListRuleRevisions'
-    ),
-);
-const Rule = lazy(() => import(/* webpackChunkName: 'Rules.Rule' */ './Rule'));
+const ListRules = lazy(() => import('./ListRules'));
+const ListRuleRevisions = lazy(() => import('./ListRuleRevisions'));
+const Rule = lazy(() => import('./Rule'));
 
 export default () => [
   {

@@ -1,12 +1,7 @@
 import lazy from '../../utils/lazy';
 
-const ListSignoffs = lazy(
-  () =>
-    import(/* webpackChunkName: 'Signoffs.ListSignoffs' */ './ListSignoffs'),
-);
-const ViewSignoff = lazy(
-  () => import(/* webpackChunkName: 'Signoffs.ViewSignoff' */ './ViewSignoff'),
-);
+const ListSignoffs = lazy(() => import('./ListSignoffs'));
+const ViewSignoff = lazy(() => import('./ViewSignoff'));
 
 export default () => [
   {

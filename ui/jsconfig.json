@@ -5,5 +5,5 @@
   "compileroptions": {
     "target": "es6"
   },
-  "include": ["src", "test", "__jest__"]
+  "include": ["src", "test"]
 }

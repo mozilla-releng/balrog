@@ -30,12 +30,12 @@ const App = () => {
         />
         <CssBaseline />
         <Auth0Provider
-          domain={process.env.AUTH0_DOMAIN}
-          clientId={process.env.AUTH0_CLIENT_ID}
+          domain={import.meta.env.AUTH0_DOMAIN}
+          clientId={import.meta.env.AUTH0_CLIENT_ID}
           authorizationParams={{
-            redirect_uri: process.env.AUTH0_REDIRECT_URI,
-            audience: process.env.AUTH0_AUDIENCE,
-            scope: process.env.AUTH0_SCOPE,
+            redirect_uri: import.meta.env.AUTH0_REDIRECT_URI,
+            audience: import.meta.env.AUTH0_AUDIENCE,
+            scope: import.meta.env.AUTH0_SCOPE,
           }}
           leeway={30}
           useRefreshTokens
