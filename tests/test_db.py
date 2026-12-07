@@ -9,7 +9,7 @@ from tempfile import mkstemp
 
 import mock
 import pytest
-from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine, select, text
+from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine, event, select, text
 from sqlalchemy.engine.reflection import Inspector
 from sqlalchemy.testing.assertions import emits_warning
 
@@ -6376,13 +6376,42 @@ class TestDockerflow(unittest.TestCase, MemoryDatabaseMixin):
 
         with self.assertRaises(IndexError):
             self.dockerflow.getDockerflowEntry()
-        self.dockerflow.incrementWatchdogValue(changed_by=user)
+        self.assertEqual(self.dockerflow.incrementWatchdogValue(changed_by=user), 1)
         entry = self.dockerflow.getDockerflowEntry()
         self.assertEqual(entry["watchdog"], 1)
 
-        self.dockerflow.incrementWatchdogValue(changed_by=user)
+        self.assertEqual(self.dockerflow.incrementWatchdogValue(changed_by=user), 2)
         entry = self.dockerflow.getDockerflowEntry()
         self.assertEqual(entry["watchdog"], 2)
+
+    def testIncrementDryrun(self):
+        user = "dockerflow_test"
+        self.assertEqual(self.dockerflow.incrementWatchdogValue(changed_by=user, dryrun=True), 1)
+        self.assertEqual(self.dockerflow.select(), [])
+        self.dockerflow.incrementWatchdogValue(changed_by=user)
+        self.assertEqual(self.dockerflow.incrementWatchdogValue(changed_by=user, dryrun=True), 2)
+        self.assertEqual(self.dockerflow.getDockerflowEntry()["watchdog"], 1)
+
+    def testConcurrentIncrement(self):
+        # The heartbeat endpoint is hit concurrently by many processes, so
+        # another one may increment the value in the middle of our increment.
+        # That must not make ours fail.
+        user = "dockerflow_test"
+        self.dockerflow.incrementWatchdogValue(changed_by=user)
+        state = {"bumped": False}
+
+        def concurrent_increment(conn, cursor, statement, parameters, context, executemany):
+            if not state["bumped"] and "dockerflow" in statement:
+                state["bumped"] = True
+                conn.connection.dbapi_connection.cursor().execute("UPDATE dockerflow SET watchdog = watchdog + 1")
+
+        event.listen(self.engine, "after_cursor_execute", concurrent_increment)
+        try:
+            self.assertEqual(self.dockerflow.incrementWatchdogValue(changed_by=user), 3)
+        finally:
+            event.remove(self.engine, "after_cursor_execute", concurrent_increment)
+        self.assertTrue(state["bumped"])
+        self.assertEqual(self.dockerflow.getDockerflowEntry()["watchdog"], 3)
 
 
 class TestDB(unittest.TestCase):
