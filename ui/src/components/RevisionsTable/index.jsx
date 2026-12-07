@@ -1,8 +1,8 @@
 import {
+  columnSizingFeature,
   flexRender,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import React from 'react';
@@ -22,16 +22,17 @@ const useStyles = makeStyles()((theme) => ({
   },
 }));
 
+const features = tableFeatures({ columnSizingFeature });
+
 function RevisionsTable(props) {
   const { classes } = useStyles();
   const { data, columns } = props;
   const parentRef = React.useRef(null);
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     debugTable: true,
   });
   const { rows } = table.getRowModel();
@@ -85,7 +86,7 @@ function RevisionsTable(props) {
                     }px)`,
                   }}
                 >
-                  {row.getVisibleCells().map((cell) => {
+                  {row.getAllCells().map((cell) => {
                     return (
                       <td key={cell.id}>
                         {flexRender(
