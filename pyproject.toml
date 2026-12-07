@@ -1,6 +1,6 @@
 [project]
 name = "balrog"
-version = "3.137"
+version = "3.138"
 description = "Mozilla's Update Server"
 license = "MPL-2.0"
 authors = [
