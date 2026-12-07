@@ -1,8 +1,6 @@
 import lazy from '../../utils/lazy';
 
-const ListRoles = lazy(
-  () => import(/* webpackChunkName: 'Roles.ListRoles' */ './ListRoles'),
-);
+const ListRoles = lazy(() => import('./ListRoles'));
 
 export default () => [
   {

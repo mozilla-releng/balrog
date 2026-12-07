@@ -38,8 +38,8 @@ const setReadOnly = ({ name, readOnly, dataVersion }) =>
   });
 const getRevisions = (name, apiVersion) => {
   const bucket = name.includes('nightly')
-    ? process.env.GCS_NIGHTLY_HISTORY_BUCKET
-    : process.env.GCS_RELEASES_HISTORY_BUCKET;
+    ? import.meta.env.GCS_NIGHTLY_HISTORY_BUCKET
+    : import.meta.env.GCS_RELEASES_HISTORY_BUCKET;
 
   // Version 1 API Releases have one prefix per Release (${name}/)
   if (apiVersion === 1) {

@@ -1,27 +1,10 @@
 import lazy from '../../utils/lazy';
 
-const ListReleases = lazy(
-  () =>
-    import(/* webpackChunkName: 'Releases.ListReleases' */ './ListReleases'),
-);
-const ListReleaseRevisionsV2 = lazy(
-  () =>
-    import(
-      /* webpackChunkName: 'Releases.ListReleaseRevisionsV2' */ './ListReleaseRevisionsV2'
-    ),
-);
-const ListReleaseRevisions = lazy(
-  () =>
-    import(
-      /* webpackChunkName: 'Releases.ListReleaseRevisions' */ './ListReleaseRevisions'
-    ),
-);
-const Release = lazy(
-  () => import(/* webpackChunkName: 'Releases.Release' */ './Release'),
-);
-const ReleaseV2 = lazy(
-  () => import(/* webpackChunkName: 'Releases.ReleaseV2' */ './ReleaseV2'),
-);
+const ListReleases = lazy(() => import('./ListReleases'));
+const ListReleaseRevisionsV2 = lazy(() => import('./ListReleaseRevisionsV2'));
+const ListReleaseRevisions = lazy(() => import('./ListReleaseRevisions'));
+const Release = lazy(() => import('./Release'));
+const ReleaseV2 = lazy(() => import('./ReleaseV2'));
 
 export default () => [
   {

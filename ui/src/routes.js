@@ -5,25 +5,12 @@ import roleRoutes from './views/Roles/routes';
 import ruleRoutes from './views/Rules/routes';
 import userRoutes from './views/Users/routes';
 
-const Home = lazy(() => import(/* webpackChunkName: 'Home' */ './views/Home'));
-const Releases = lazy(
-  () => import(/* webpackChunkName: 'Releases' */ './views/Releases'),
-);
-const Rules = lazy(
-  () => import(/* webpackChunkName: 'Rules' */ './views/Rules'),
-);
-const Users = lazy(
-  () => import(/* webpackChunkName: 'Users' */ './views/Users'),
-);
-const Roles = lazy(
-  () => import(/* webpackChunkName: 'Roles' */ './views/Roles'),
-);
-const RequiredSignoffs = lazy(
-  () =>
-    import(
-      /* webpackChunkName: 'RequiredSignoffs' */ './views/RequiredSignoffs'
-    ),
-);
+const Home = lazy(() => import('./views/Home'));
+const Releases = lazy(() => import('./views/Releases'));
+const Rules = lazy(() => import('./views/Rules'));
+const Users = lazy(() => import('./views/Users'));
+const Roles = lazy(() => import('./views/Roles'));
+const RequiredSignoffs = lazy(() => import('./views/RequiredSignoffs'));
 
 export default [
   {
