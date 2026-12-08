@@ -2989,23 +2989,32 @@ class Dockerflow(AUSTable):
         return self.select(transaction=transaction)[0]
 
     def incrementWatchdogValue(self, changed_by, transaction=None, dryrun=False):
-        try:
-            value = self.getDockerflowEntry()
-            where = [self.watchdog == value["watchdog"]]
-            value["watchdog"] += 1
-        except IndexError:
-            value = {"watchdog": 1}
-            where = None
+        """Atomically increment the watchdog value and return the new value.
 
-        self._putWatchdogValue(changed_by=changed_by, value=value, where=where, transaction=transaction, dryrun=dryrun)
+        The heartbeat endpoint is hit concurrently by many processes, so this
+        must not be a read-modify-write: doing the increment in SQL lets the
+        database serialize concurrent callers instead of having all but one
+        of them fail with WrongNumberOfRowsError / OutdatedDataError."""
+        if dryrun:
+            # Return what the new value would be, without writing anything.
+            try:
+                return self.getDockerflowEntry(transaction=transaction)["watchdog"] + 1
+            except IndexError:
+                return 1
 
-        return value["watchdog"]
+        if transaction:
+            return self._incrementWatchdogValue(changed_by, transaction)
+        with AUSTransaction(self.getEngine()) as trans:
+            return self._incrementWatchdogValue(changed_by, trans)
 
-    def _putWatchdogValue(self, changed_by, value, where=None, transaction=None, dryrun=False):
-        if where is None:
-            super(Dockerflow, self).insert(changed_by=changed_by, transaction=transaction, dryrun=dryrun, watchdog=value["watchdog"])
-        else:
-            super(Dockerflow, self).update(where=where, what=value, changed_by=changed_by, transaction=transaction, dryrun=dryrun)
+    def _incrementWatchdogValue(self, changed_by, trans):
+        ret = trans.execute(self.t.update().values(watchdog=self.watchdog + 1))
+        if ret.rowcount == 0:
+            # First heartbeat ever against this database.
+            super(Dockerflow, self).insert(changed_by=changed_by, transaction=trans, watchdog=1)
+            return 1
+        # The UPDATE holds a row lock until commit, so this reads our own write.
+        return self.getDockerflowEntry(transaction=trans)["watchdog"]
 
 
 class EmergencyShutoffs(AUSTable):
