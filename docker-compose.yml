@@ -121,7 +121,7 @@ services:
 
 
   balrogui:
-    image: node:26@sha256:7cac8c49096be811e6fd4b965ace0998580f863837b09ad882cc236c461ac48a
+    image: node:26@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff
     depends_on:
       balrogadmin:
         condition: service_healthy
@@ -192,7 +192,7 @@ services:
 
   # TODO: provide our own config so that we can guarantee the keyid
   autograph:
-    image: mozilla/autograph:latest@sha256:2c6f008960e234f19d498547ce0a482501193902fcab7b66b6250e9bf0197490
+    image: mozilla/autograph:latest@sha256:37dd5e5850dd4a9d9145cf0dddbaf7091790e49bc30067262f2072ccd6f8a47b
     expose:
       - "8000"
     ports:
@@ -218,7 +218,7 @@ services:
       - "8050:80"
 
   redis:
-    image: redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
     command: redis-server --loglevel warning
     expose:
       - "6379"
