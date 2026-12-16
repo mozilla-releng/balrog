@@ -285,7 +285,7 @@ wheels = [
 
 [[package]]
 name = "balrog"
-version = "3.138"
+version = "3.139"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
