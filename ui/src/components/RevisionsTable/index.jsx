@@ -33,7 +33,6 @@ function RevisionsTable(props) {
     features,
     data,
     columns,
-    debugTable: true,
   });
   const { rows } = table.getRowModel();
 
