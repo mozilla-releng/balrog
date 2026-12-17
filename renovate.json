@@ -6,10 +6,17 @@
   "schedule": ["* * 1,15 * *"],
   "packageRules": [
     {
-      "description": "Docker Hub digest updates of a floating tag have no releaseTimestamp, so minimumReleaseAge would hold them forever",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["mozilla/autograph"],
-      "minimumReleaseAgeBehaviour": "timestamp-optional"
+      "description": "Keep the autograph image and the database built from the autograph repo in sync",
+      "matchPackageNames": ["mozilla/autograph", "mozilla-services/autograph"],
+      "groupName": "autograph"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["docker-compose.yml"],
+      "matchStrings": ["https://github\\.com/(?<depName>mozilla-services/autograph)\\.git#(?<currentValue>[^:]+):database"],
+      "datasourceTemplate": "github-tags"
     }
   ],
   "lockFileMaintenance": {

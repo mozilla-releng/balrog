@@ -1,3 +1,5 @@
 services:
   balrogdb:
     platform: linux/amd64
+  autograph:
+    image: mozilla/autograph:9.2.4-arm64@sha256:db053866cde4e4dfd5119ec84238abea263b9b482ba6ef3d707eb81d8dd5241c
