@@ -297,7 +297,6 @@ dependencies = [
     { name = "flask" },
     { name = "gcloud-aio-storage" },
     { name = "google-api-core" },
-    { name = "google-auth" },
     { name = "google-cloud-storage" },
     { name = "jsonschema" },
     { name = "mysqlclient" },
@@ -311,7 +310,6 @@ dependencies = [
     { name = "spec-synthase" },
     { name = "sqlalchemy" },
     { name = "statsd" },
-    { name = "swagger-spec-validator" },
     { name = "uwsgi" },
 ]
 
@@ -350,7 +348,6 @@ requires-dist = [
     { name = "flask" },
     { name = "gcloud-aio-storage" },
     { name = "google-api-core" },
-    { name = "google-auth" },
     { name = "google-cloud-storage" },
     { name = "jsonschema", specifier = ">=4.5.0" },
     { name = "mysqlclient" },
@@ -364,7 +361,6 @@ requires-dist = [
     { name = "spec-synthase" },
     { name = "sqlalchemy", specifier = ">=2,<3" },
     { name = "statsd" },
-    { name = "swagger-spec-validator" },
     { name = "uwsgi" },
 ]
 
