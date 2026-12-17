@@ -6,8 +6,8 @@ import sys
 import unittest
 from copy import deepcopy
 from tempfile import mkstemp
+from unittest import mock
 
-import mock
 import pytest
 from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine, event, select, text
 from sqlalchemy.engine.reflection import Inspector

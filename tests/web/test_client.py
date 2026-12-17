@@ -5,10 +5,10 @@ import time
 import unittest
 from contextlib import ExitStack
 from tempfile import mkstemp
+from unittest import mock
 from xml.dom import minidom
 
 import fakeredis
-import mock
 import pytest
 from hypothesis import assume, example, given
 from hypothesis.strategies import characters, integers, just, text

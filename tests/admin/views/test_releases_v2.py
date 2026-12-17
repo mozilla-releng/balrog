@@ -1,8 +1,9 @@
 from copy import copy, deepcopy
+from unittest import mock
+from unittest.mock import MagicMock
 
 import pytest
 from aiohttp import ClientError
-from mock import MagicMock, mock
 
 import auslib.services.releases
 import auslib.util.timestamp

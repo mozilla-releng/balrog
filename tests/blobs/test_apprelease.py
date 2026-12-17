@@ -2,8 +2,8 @@ import logging
 import unittest
 from collections import OrderedDict
 from copy import deepcopy
+from unittest import mock
 
-import mock
 import pytest
 
 from auslib.AUS import FORCE_FALLBACK_MAPPING, FORCE_MAIN_MAPPING

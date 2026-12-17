@@ -49,7 +49,6 @@ dev = [
     "flake8-black",
     "hypothesis",
     "isort",
-    "mock",
     "pytest>=9",
     "pytest-asyncio",
     "pytest-cov",

@@ -1,4 +1,4 @@
-import mock
+from unittest import mock
 
 from auslib.global_state import dbo
 from auslib.util.comparison import operators
