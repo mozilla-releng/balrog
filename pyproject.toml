@@ -16,7 +16,6 @@ dependencies = [
     "connexion<3",
     "deepmerge",
     "flask",
-    "flask_wtf",
     "gcloud-aio-storage",
     "google-api-core",
     "google-auth",
