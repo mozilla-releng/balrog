@@ -1,8 +1,8 @@
+from unittest import mock
 from unittest.mock import MagicMock
 
 import pytest
 import requests
-from mock import mock
 
 import auslib.web.public.helpers
 import auslib.web.public.json

@@ -1,6 +1,6 @@
 import json
+from unittest import mock
 
-import mock
 from sqlalchemy import select
 
 from auslib.blobs.base import createBlob
