@@ -300,7 +300,6 @@ dependencies = [
     { name = "google-auth" },
     { name = "google-cloud-storage" },
     { name = "jsonschema" },
-    { name = "mozilla-version" },
     { name = "mysqlclient" },
     { name = "orjson" },
     { name = "pyjwt", extra = ["crypto"] },
@@ -355,7 +354,6 @@ requires-dist = [
     { name = "google-auth" },
     { name = "google-cloud-storage" },
     { name = "jsonschema", specifier = ">=4.5.0" },
-    { name = "mozilla-version" },
     { name = "mysqlclient" },
     { name = "orjson" },
     { name = "pyjwt", extras = ["crypto"] },
@@ -1651,18 +1649,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/25/78/d5f91e80676e4363c0747a97af6531e78edf2e248a98ce7baf85631653da/mohawk-1.1.0.tar.gz", hash = "sha256:d2a0e3ab10a209cc79e95e28f2dd54bd4a73fd1998ffe27b7ba0f962b6be9723", size = 18507, upload-time = "2019-10-28T15:15:32.514Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/84/2a/56172c8d68b1439cc01a7c9eb5620006a77f91f313f8aa13877c6393d9cf/mohawk-1.1.0-py3-none-any.whl", hash = "sha256:3ed296a30453d0b724679e0fd41e4e940497f8e461a9a9c3b7f36e43bab0fa09", size = 22863, upload-time = "2019-10-28T15:15:30.972Z" },
-]
-
-[[package]]
-name = "mozilla-version"
-version = "5.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "attrs" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/36/7c/c23a10f59db273ed3f0dc078a1b1263e9f9126c4e36af86021e5bfaf9e24/mozilla_version-5.1.0.tar.gz", hash = "sha256:b09d56f0d7e66fa2ff3df5ad1299df456afd8a63e6c2b9521a94b4616a6cb1e8", size = 99616, upload-time = "2026-06-17T09:58:57.812Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e9/aa/cdf061be6b68f245c9405c17b899802b1ccc40eb77200579608936c14b33/mozilla_version-5.1.0-py3-none-any.whl", hash = "sha256:2e8de52712c3fbefac7f42f69319a664c6ba01d6e97bf07d5353a65ed34de94b", size = 44415, upload-time = "2026-06-17T09:58:56.595Z" },
 ]
 
 [[package]]
