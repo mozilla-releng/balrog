@@ -23,7 +23,6 @@ dev = [
     "pytest-xdist",
     "tox",
     "tox-uv",
-    "yarl",
 ]
 
 [build-system]

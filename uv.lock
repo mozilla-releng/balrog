@@ -413,7 +413,6 @@ dev = [
     { name = "pytest-xdist" },
     { name = "tox" },
     { name = "tox-uv" },
-    { name = "yarl" },
 ]
 
 [package.metadata]
@@ -434,7 +433,6 @@ dev = [
     { name = "pytest-xdist" },
     { name = "tox" },
     { name = "tox-uv" },
-    { name = "yarl" },
 ]
 
 [[package]]
