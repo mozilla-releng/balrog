@@ -18,7 +18,6 @@ dependencies = [
     "flask",
     "gcloud-aio-storage",
     "google-api-core",
-    "google-auth",
     "google-cloud-storage",
     "jsonschema>=4.5.0",
     "mysqlclient",
@@ -32,7 +31,6 @@ dependencies = [
     "spec-synthase",
     "sqlalchemy>=2,<3",
     "statsd",
-    "swagger-spec-validator",
     "uwsgi",
 ]
 
