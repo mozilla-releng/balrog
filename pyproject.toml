@@ -29,7 +29,6 @@ dependencies = [
     "requests",
     "requests-hawk",
     "sentry-sdk[flask]",
-    "setuptools",
     "spec-synthase",
     "sqlalchemy>=2,<3",
     "statsd",
