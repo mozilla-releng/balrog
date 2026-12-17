@@ -21,7 +21,6 @@ dependencies = [
     "google-auth",
     "google-cloud-storage",
     "jsonschema>=4.5.0",
-    "mozilla-version",
     "mysqlclient",
     "orjson",
     "pyjwt[crypto]",
