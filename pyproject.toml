@@ -15,7 +15,6 @@ dependencies = [
     "auth0-python>=5",
     "connexion<3",
     "deepmerge",
-    "ecdsa",
     "flask",
     "flask_wtf",
     "gcloud-aio-storage",
