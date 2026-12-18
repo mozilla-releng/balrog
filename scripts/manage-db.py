@@ -70,20 +70,21 @@ def chunk_list(list_object, n):
         yield list_object[i : i + n]
 
 
-def mysql_command(host, user, password, db, cmd):
+def mysql_command(host, user, db, cmd):
     # --protocol=tcp prevent's a socket from being used, so that balrogdb
     # in docker can be called from localhost (via port forwarding for instance)
-    return "mysqldump -h {} -u {} -p{} --protocol=tcp --single-transaction --lock-tables=false --no-tablespaces {} {}".format(host, user, password, db, cmd)
+    return "mysqldump -h {} -u {} --protocol=tcp --single-transaction --lock-tables=false --no-tablespaces {} {}".format(host, user, db, cmd)
 
 
-def run_mysqldump(cmd, dump_file):
-    result = run(cmd, stdout=dump_file, stderr=PIPE, text=True)
+def run_mysqldump(cmd, password, dump_file):
+    env = {**os.environ, "MYSQL_PWD": password or ""}
+    result = run(cmd, stdout=dump_file, stderr=PIPE, text=True, env=env)
     if result.returncode != 0:
         raise RuntimeError(f"mysqldump exited with status {result.returncode}: {result.stderr.strip()}")
 
 
-def mysql_data_only_command(host, user, password, db, cmd):
-    return mysql_command(host, user, password, db, "--complete-insert --skip-add-drop-table --no-create-info {}".format(cmd))
+def mysql_data_only_command(host, user, db, cmd):
+    return mysql_command(host, user, db, "--complete-insert --skip-add-drop-table --no-create-info {}".format(cmd))
 
 
 def extract_releases(release_names, url, dump_file, source_tables="releases_json release_assets"):
@@ -91,9 +92,9 @@ def extract_releases(release_names, url, dump_file, source_tables="releases_json
         batch_generator = chunk_list(list(release_names), 30)
         for batched_release_list in batch_generator:
             query = ", ".join("'" + names + "'" for names in batched_release_list)
-            cmd = mysql_data_only_command(url.host, url.username, url.password, url.database, source_tables).split()
+            cmd = mysql_data_only_command(url.host, url.username, url.database, source_tables).split()
             cmd.append("--where=name IN ({})".format(query))
-            run_mysqldump(cmd, dump_file)
+            run_mysqldump(cmd, url.password, dump_file)
 
 
 def extract_pins(release_names, url, dump_file):
@@ -101,9 +102,9 @@ def extract_pins(release_names, url, dump_file):
         batch_generator = chunk_list(list(release_names), 30)
         for batched_release_list in batch_generator:
             query = ", ".join(f"'{name}'" for name in batched_release_list)
-            cmd = mysql_data_only_command(url.host, url.username, url.password, url.database, "pinnable_releases").split()
+            cmd = mysql_data_only_command(url.host, url.username, url.database, "pinnable_releases").split()
             cmd.append(f"--where=mapping IN ({query})")
-            run_mysqldump(cmd, dump_file)
+            run_mysqldump(cmd, url.password, dump_file)
 
 
 def get_active_release_names(trans, source_table="releases_json"):
@@ -159,11 +160,11 @@ def extract_active_data(trans, url, dump_location="dump.sql"):
     # See https://bugzilla.mozilla.org/show_bug.cgi?id=1376331 for additional
     # background on this.
     with open(dump_location, "w+") as dump_file:
-        run_mysqldump(mysql_command(host, user, password, db, "--no-data").split(), dump_file)
+        run_mysqldump(mysql_command(host, user, db, "--no-data").split(), password, dump_file)
 
         # Now extract the data we actually want....
         # We always want all the data from a few tables...
-        run_mysqldump(mysql_data_only_command(host, user, password, db, "dockerflow rules rules_history alembic_version").split(), dump_file)
+        run_mysqldump(mysql_data_only_command(host, user, db, "dockerflow rules rules_history alembic_version").split(), password, dump_file)
 
         release_names = get_active_release_names(trans)
         extract_releases(release_names, url, dump_file)
