@@ -191,8 +191,25 @@ services:
         retries: 50
 
   # TODO: provide our own config so that we can guarantee the keyid
+  autographdb:
+    build:
+      context: https://github.com/mozilla-services/autograph.git#9.2.4:database
+    environment:
+      - POSTGRES_DB=autograph
+      - POSTGRES_HOST_AUTH_METHOD=trust
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "autograph"]
+      interval: 2s
+      timeout: 10s
+      retries: 30
+
   autograph:
-    image: mozilla/autograph:latest@sha256:37dd5e5850dd4a9d9145cf0dddbaf7091790e49bc30067262f2072ccd6f8a47b
+    image: mozilla/autograph:9.2.4-amd64@sha256:c9e391ef24844b2a92cd778f9d065f279680623c1140ac69fd0f813bea201358
+    environment:
+      - AUTOGRAPH_DB_DSN=postgres://myautographdbuser:myautographdbpassword@autographdb/autograph?sslmode=disable
+    depends_on:
+      autographdb:
+        condition: service_healthy
     expose:
       - "8000"
     ports:
