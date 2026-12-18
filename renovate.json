@@ -6,10 +6,11 @@
   "schedule": ["* * 1,15 * *"],
   "packageRules": [
     {
-      "description": "Docker Hub digest updates of a floating tag have no releaseTimestamp, so minimumReleaseAge would hold them forever",
+      "description": "Docker Hub digest updates of a floating tag have no releaseTimestamp, so minimumReleaseAge would hold them forever. Disabled because of https://github.com/mozilla-releng/balrog/pull/3991",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["mozilla/autograph"],
-      "minimumReleaseAgeBehaviour": "timestamp-optional"
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "enabled": false
     }
   ],
   "lockFileMaintenance": {
