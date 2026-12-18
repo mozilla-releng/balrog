@@ -5,7 +5,7 @@ import logging
 import os
 import sys
 from os import path
-from subprocess import run
+from subprocess import PIPE, run
 
 from sqlalchemy.engine.url import make_url
 
@@ -76,6 +76,12 @@ def mysql_command(host, user, password, db, cmd):
     return "mysqldump -h {} -u {} -p{} --protocol=tcp --single-transaction --lock-tables=false --no-tablespaces {} {}".format(host, user, password, db, cmd)
 
 
+def run_mysqldump(cmd, dump_file):
+    result = run(cmd, stdout=dump_file, stderr=PIPE, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"mysqldump exited with status {result.returncode}: {result.stderr.strip()}")
+
+
 def mysql_data_only_command(host, user, password, db, cmd):
     return mysql_command(host, user, password, db, "--complete-insert --skip-add-drop-table --no-create-info {}".format(cmd))
 
@@ -87,7 +93,7 @@ def extract_releases(release_names, url, dump_file, source_tables="releases_json
             query = ", ".join("'" + names + "'" for names in batched_release_list)
             cmd = mysql_data_only_command(url.host, url.username, url.password, url.database, source_tables).split()
             cmd.append("--where=name IN ({})".format(query))
-            run(cmd, stdout=dump_file, check=True)
+            run_mysqldump(cmd, dump_file)
 
 
 def extract_pins(release_names, url, dump_file):
@@ -97,7 +103,7 @@ def extract_pins(release_names, url, dump_file):
             query = ", ".join(f"'{name}'" for name in batched_release_list)
             cmd = mysql_data_only_command(url.host, url.username, url.password, url.database, "pinnable_releases").split()
             cmd.append(f"--where=mapping IN ({query})")
-            run(cmd, stdout=dump_file, check=True)
+            run_mysqldump(cmd, dump_file)
 
 
 def get_active_release_names(trans, source_table="releases_json"):
@@ -153,11 +159,11 @@ def extract_active_data(trans, url, dump_location="dump.sql"):
     # See https://bugzilla.mozilla.org/show_bug.cgi?id=1376331 for additional
     # background on this.
     with open(dump_location, "w+") as dump_file:
-        run(mysql_command(host, user, password, db, "--no-data").split(), stdout=dump_file, check=True)
+        run_mysqldump(mysql_command(host, user, password, db, "--no-data").split(), dump_file)
 
         # Now extract the data we actually want....
         # We always want all the data from a few tables...
-        run(mysql_data_only_command(host, user, password, db, "dockerflow rules rules_history alembic_version").split(), stdout=dump_file, check=True)
+        run_mysqldump(mysql_data_only_command(host, user, password, db, "dockerflow rules rules_history alembic_version").split(), dump_file)
 
         release_names = get_active_release_names(trans)
         extract_releases(release_names, url, dump_file)
