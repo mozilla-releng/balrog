@@ -13,7 +13,7 @@ dependencies = [
     "alembic",
     "arrow",
     "auth0-python>=5",
-    "connexion<3",
+    "connexion<4",
     "deepmerge",
     "flask",
     "gcloud-aio-storage",
