@@ -1541,10 +1541,10 @@ qs@^6.14.0:
     es-define-property "^1.0.1"
     side-channel "^1.1.1"
 
-ramda@^0.32.0:
-  version "0.32.0"
-  resolved "https://registry.yarnpkg.com/ramda/-/ramda-0.32.0.tgz#b2116807b59b6b177af7a2ad19b14a3653570e96"
-  integrity sha512-GQWAHhxhxWBWA8oIBr1XahFVjQ9Fic6MK9ikijfd4TZHfE2+urfk+irVlR5VOn48uwMgM+loRRBJd6Yjsbc0zQ==
+ramda@^0.33.0:
+  version "0.33.0"
+  resolved "https://registry.yarnpkg.com/ramda/-/ramda-0.33.0.tgz#856ffbf448df1588fa6332061ff7ecd0954d5702"
+  integrity sha512-WultcBY4h+p2kYkFL7Ls6aWvJQHbS7jgU7bAqoVZcw0wkt3UaYsnBTJGu4HCAi38h0Qn9g3zP3kor3YnqazanA==
 
 react-diff-view@^3.3.2:
   version "3.3.3"
